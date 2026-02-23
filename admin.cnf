@@ -1,0 +1,48 @@
+DB_NAME=ai
+DB_HOST=$(hostname -s)
+. /app/dbascripts/conf/master.cnf
+
+DPADMIN_HOST=db-writer-data-platforms-admin.magnite-core.com
+
+DBA_HOST=db-writer-dba-management.magnite-core.com
+DBA_DB=dba
+
+# Persons to send the results to
+RECIPIENTS=xyz@abcd.com
+
+# Strings to ignore in the error log (pipe-separated list)
+EXCLUDE_LIST=" \[Note\] | Invalid \(old\?\) table or database name "
+
+# MySQL error log location
+MYSQL_LOG=/app/mysql/log/error.log
+
+# MySQL slow log location
+MYSQL_SLOW_LOG=/app/mysql/log/slow-query.log
+
+# file to save the pointer to where we last read in the error log
+ERRORLOG_STATE_FILE=/app/dbascripts/bin/groups/fin/myadmin/logtail.mysqllog.state
+
+# MySQL data directory
+data_dir=/app/mysql/data
+
+# Directory for statstsv backups
+STATSTSVDIR=/mnt/backups/db/revv/statstsv
+
+# MySQL command
+MYSQL="mysql -h $DB_HOST -D $DB_NAME "
+
+tmp_datadir=/app/mysql/tmp
+
+# restore parameters
+backup_dir=/mnt/backups/db/finance/archive
+data_dir=/app/mysql/data
+restore_dump_db_list=""
+restore_struct_db_list=""
+restore_dump_db_create="Y"
+restore_dump_db_binlog="N"
+restore_merge_db_list="nothing"
+restore_file_list="nothing"
+restore_tab_exclude="nothing"
+db_table_excludes="nothing"
+## db_exclude="information_schema|performance_schema|mysql|temp|test"
+
